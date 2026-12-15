@@ -40,6 +40,9 @@ document.addEventListener('DOMContentLoaded', () => {
     const refresh = () => { if (wa) wa.href = WA + '?text=' + encodeURIComponent(summary()); };
     form.addEventListener('input', refresh);
     form.addEventListener('change', refresh);
+    // Preselección desde la URL: contacto.html?soy=creador
+    const pre = new URLSearchParams(location.search).get('soy');
+    if (pre === 'creador') { const r = form.querySelector('input[name="soy"][value="Creador"]'); if (r) r.checked = true; }
     refresh();
     form.addEventListener('submit', (e) => {
       e.preventDefault();
