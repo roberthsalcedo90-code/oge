@@ -183,3 +183,26 @@ document.addEventListener('DOMContentLoaded', () => {
   );
   update();
 })();
+
+// 6. Tarjetas Bento interactivas: clic para desplegar + gradiente en oscuras
+(() => {
+  const detailCards = document.querySelectorAll('.detail-grid-3 .detail-card');
+  detailCards.forEach((card) => {
+    card.setAttribute('tabindex', '0');
+    card.setAttribute('role', 'button');
+    card.setAttribute('aria-expanded', 'false');
+
+    const toggle = () => {
+      const expanded = card.classList.toggle('is-expanded');
+      card.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+    };
+
+    card.addEventListener('click', toggle);
+    card.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        toggle();
+      }
+    });
+  });
+})();
