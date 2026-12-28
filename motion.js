@@ -135,3 +135,40 @@ document.addEventListener('DOMContentLoaded', () => {
     { passive: true }
   );
 })();
+
+// 5. Parallax suave en tarjetas de textos y datos
+(() => {
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (prefersReduced) return;
+
+  const parallaxCards = document.querySelectorAll(
+    '.hero-stat-white, .hero-stat-glass, .detail-card, .oge-glass-panel, .case-main-card, .case-strip-card'
+  );
+  parallaxCards.forEach((el) => el.classList.add('parallax-card'));
+
+  let ticking = false;
+  const update = () => {
+    const vh = window.innerHeight;
+    parallaxCards.forEach((el, idx) => {
+      const rect = el.getBoundingClientRect();
+      if (rect.top < vh && rect.bottom > 0) {
+        const progress = (rect.top + rect.height / 2 - vh / 2) / vh;
+        const speed = idx % 2 === 0 ? 18 : 26;
+        el.style.setProperty('--card-parallax', `${(progress * speed).toFixed(1)}px`);
+      }
+    });
+    ticking = false;
+  };
+
+  window.addEventListener(
+    'scroll',
+    () => {
+      if (!ticking) {
+        window.requestAnimationFrame(update);
+        ticking = true;
+      }
+    },
+    { passive: true }
+  );
+  update();
+})();

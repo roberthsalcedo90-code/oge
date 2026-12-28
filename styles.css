@@ -1493,3 +1493,52 @@ fieldset.form-group {
     transform: none;
   }
 }
+
+/* === ALINEACIÓN TOTAL + NEUMORPHISM EN TODOS LOS BOTONES + PARALLAX EN TARJETAS === */
+.services-4-grid {
+  align-items: stretch !important;
+}
+
+.service-v-card,
+.service-v-card.elevated {
+  --card-offset: 0px !important;
+  transform: translateY(0) !important;
+}
+
+.service-v-card:hover,
+.service-v-card.elevated:hover {
+  transform: translateY(-6px) !important;
+}
+
+/* Neumorphism en todos los botones */
+.pill-white,
+.pill-outline,
+.circle-arrow-btn,
+.circle-btn-sm,
+.oge-cta-btn,
+.wa-float {
+  box-shadow: 6px 6px 14px rgba(0, 0, 0, 0.35), -4px -4px 10px rgba(255, 255, 255, 0.12) !important;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.25s ease !important;
+}
+
+.pill-white:active,
+.pill-outline:active,
+.circle-arrow-btn:active,
+.circle-btn-sm:active,
+.oge-cta-btn:active,
+.wa-float:active {
+  transform: translateY(1px) !important;
+  box-shadow: inset 4px 4px 10px rgba(0, 0, 0, 0.45), inset -3px -3px 8px rgba(255, 255, 255, 0.12) !important;
+}
+
+/* Parallax en tarjetas de textos y datos */
+.parallax-card {
+  transform: translate3d(0, var(--card-parallax, 0px), 0);
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .parallax-card {
+    transform: none !important;
+  }
+}
