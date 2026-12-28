@@ -1558,3 +1558,9 @@ fieldset.form-group {
     transform: none !important;
   }
 }
+
+/* Alineación uniforme en grillas de 3 y 4 columnas en todas las páginas */
+.detail-grid-3,
+.cases-asymmetric {
+  align-items: stretch;
+}
