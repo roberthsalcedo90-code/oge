@@ -1632,3 +1632,25 @@ fieldset.form-group {
 .detail-card--dark.is-expanded p {
   color: rgba(255, 255, 255, 0.94) !important;
 }
+
+/* Despliegue automático y gradiente al pasar el cursor (:hover) */
+.detail-card:hover p {
+  max-height: 260px;
+  opacity: 1;
+  margin-top: 0.75rem;
+}
+
+.detail-card:hover h3::after {
+  content: '−';
+}
+
+.detail-card--dark:hover {
+  background: linear-gradient(135deg, #FB3E75 0%, #C53DAB 50%, #8F40E2 100%) !important;
+  color: #ffffff !important;
+  border-color: transparent !important;
+  box-shadow: 0 18px 40px rgba(251, 62, 117, 0.32) !important;
+}
+
+.detail-card--dark:hover p {
+  color: rgba(255, 255, 255, 0.94) !important;
+}
