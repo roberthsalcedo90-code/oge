@@ -112,3 +112,26 @@ document.addEventListener('DOMContentLoaded', () => {
   );
   cards.forEach((c) => cardObserver.observe(c));
 });
+
+// 4. Parallax suave en el fondo del Hero (respetando prefers-reduced-motion)
+(() => {
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const heroBg = document.querySelector('.reload-hero-bg img');
+  if (prefersReduced || !heroBg) return;
+
+  let ticking = false;
+  window.addEventListener(
+    'scroll',
+    () => {
+      if (!ticking) {
+        window.requestAnimationFrame(() => {
+          const offset = Math.min(window.scrollY * 0.22, 120);
+          heroBg.style.setProperty('--parallax-y', `${offset}px`);
+          ticking = false;
+        });
+        ticking = true;
+      }
+    },
+    { passive: true }
+  );
+})();
