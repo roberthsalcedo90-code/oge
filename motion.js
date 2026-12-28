@@ -146,6 +146,10 @@ document.addEventListener('DOMContentLoaded', () => {
   );
   parallaxCards.forEach((el) => el.classList.add('parallax-card'));
 
+  const parallaxImgs = document.querySelectorAll(
+    '.service-v-card img, .case-main-card img, .case-strip-card img'
+  );
+
   let ticking = false;
   const update = () => {
     const vh = window.innerHeight;
@@ -155,6 +159,13 @@ document.addEventListener('DOMContentLoaded', () => {
         const progress = (rect.top + rect.height / 2 - vh / 2) / vh;
         const speed = idx % 2 === 0 ? 18 : 26;
         el.style.setProperty('--card-parallax', `${(progress * speed).toFixed(1)}px`);
+      }
+    });
+    parallaxImgs.forEach((img) => {
+      const rect = img.parentElement.getBoundingClientRect();
+      if (rect.top < vh && rect.bottom > 0) {
+        const progress = (rect.top + rect.height / 2 - vh / 2) / vh;
+        img.style.setProperty('--img-parallax', `${(progress * -28).toFixed(1)}px`);
       }
     });
     ticking = false;

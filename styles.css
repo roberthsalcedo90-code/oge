@@ -1542,3 +1542,19 @@ fieldset.form-group {
     transform: none !important;
   }
 }
+
+/* Parallax interno en imágenes de tarjetas */
+.service-v-card img,
+.case-main-card img,
+.case-strip-card img {
+  transform: scale(1.14) translate3d(0, var(--img-parallax, 0px), 0);
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .service-v-card img,
+  .case-main-card img,
+  .case-strip-card img {
+    transform: none !important;
+  }
+}
