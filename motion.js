@@ -125,7 +125,7 @@ document.addEventListener('DOMContentLoaded', () => {
     () => {
       if (!ticking) {
         window.requestAnimationFrame(() => {
-          const offset = Math.min(window.scrollY * 0.22, 120);
+          const offset = Math.min(window.scrollY * 0.35, 160);
           heroBg.style.setProperty('--parallax-y', `${offset}px`);
           ticking = false;
         });
