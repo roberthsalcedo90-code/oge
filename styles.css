@@ -1654,3 +1654,25 @@ fieldset.form-group {
 .detail-card--dark:hover p {
   color: rgba(255, 255, 255, 0.94) !important;
 }
+
+/* Bento Grid para los botones del Hero (.hero-pills-cloud) en todas las páginas */
+.hero-pills-cloud {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  width: 100%;
+}
+
+.hero-pills-cloud .pill-outline {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  border-radius: 16px;
+  padding: 0.85rem 1rem;
+  min-height: 52px;
+}
+
+.hero-pills-cloud .pill-outline:last-child:nth-child(odd) {
+  grid-column: span 2;
+}
