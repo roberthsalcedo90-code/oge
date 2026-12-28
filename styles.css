@@ -1564,3 +1564,15 @@ fieldset.form-group {
 .cases-asymmetric {
   align-items: stretch;
 }
+
+/* Bento Grid modular para .detail-grid-3 */
+@media (min-width: 961px) {
+  .detail-grid-3 {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 1.25rem;
+  }
+  .detail-grid-3 .detail-card:nth-child(1),
+  .detail-grid-3 .detail-card:nth-child(6) {
+    grid-column: span 2;
+  }
+}
